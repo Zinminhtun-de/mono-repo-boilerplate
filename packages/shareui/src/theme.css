@@ -1,0 +1,127 @@
+/*
+ * Shared theme — 60 / 30 / 10 distribution.
+ *
+ *   60 %  background        cream     #D2D2C8   hsl(60  11% 80%)
+ *   30 %  foreground / nav  charcoal  #212A31   hsl(206 20% 16%)
+ *   ―     secondary         olive     #69532C   hsl(38  41% 29%)
+ *   10 %  primary / accent  rust      #7C3E2E   hsl(12  46% 33%)
+ *
+ * ── How to re-skin ────────────────────────────────────────────────────
+ * Edit the four HSL triples below (the *-h, *-s, *-l groups). Every other
+ * variable derives from them, so changing one number repaints the whole UI.
+ * ─────────────────────────────────────────────────────────────────────
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ── Brand palette (edit these to re-skin) ────────────────────── */
+    --brand-cream:    60  11% 80%;
+    --brand-charcoal: 206 20% 16%;
+    --brand-olive:    38  41% 29%;
+    --brand-rust:     12  46% 33%;
+
+    /* ── Light mode (cream dominant) ──────────────────────────────── */
+    --background:            var(--brand-cream);
+    --foreground:            var(--brand-charcoal);
+
+    --card:                  60 11% 85%;
+    --card-foreground:       var(--brand-charcoal);
+    --popover:               60 11% 88%;
+    --popover-foreground:    var(--brand-charcoal);
+
+    --primary:               var(--brand-rust);
+    --primary-foreground:    60 11% 95%;
+    --secondary:             var(--brand-olive);
+    --secondary-foreground:  60 11% 95%;
+
+    --muted:                 60 11% 75%;
+    --muted-foreground:      206 18% 35%;
+    --accent:                var(--brand-olive);
+    --accent-foreground:     60 11% 95%;
+
+    --destructive:           0 70% 42%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border:                60 11% 70%;
+    --input:                 60 11% 70%;
+    --ring:                  var(--brand-rust);
+    --radius:                0.5rem;
+
+    /* Sidebar — charcoal (the 30 %) on a cream page */
+    --sidebar-background:        var(--brand-charcoal);
+    --sidebar-foreground:        var(--brand-cream);
+    --sidebar-primary:           12 46% 45%;
+    --sidebar-primary-foreground: 60 11% 95%;
+    --sidebar-accent:            206 20% 22%;
+    --sidebar-accent-foreground: 60 11% 90%;
+    --sidebar-border:            206 20% 22%;
+    --sidebar-ring:              12 46% 50%;
+
+    /* Charts — derive from palette */
+    --chart-1: var(--brand-rust);
+    --chart-2: var(--brand-olive);
+    --chart-3: var(--brand-charcoal);
+    --chart-4: 12 40% 50%;
+    --chart-5: 38 35% 45%;
+  }
+
+  .dark {
+    /* ── Dark mode (charcoal dominant) ────────────────────────────── */
+    --background:            206 20% 12%;
+    --foreground:            60 11% 85%;
+
+    --card:                  var(--brand-charcoal);
+    --card-foreground:       60 11% 85%;
+    --popover:               var(--brand-charcoal);
+    --popover-foreground:    60 11% 85%;
+
+    --primary:               12 50% 50%;
+    --primary-foreground:    60 11% 95%;
+    --secondary:             38 41% 35%;
+    --secondary-foreground:  60 11% 92%;
+
+    --muted:                 206 20% 20%;
+    --muted-foreground:      60 11% 65%;
+    --accent:                38 41% 35%;
+    --accent-foreground:     60 11% 92%;
+
+    --destructive:           0 62% 40%;
+    --destructive-foreground: 60 11% 95%;
+
+    --border:                206 20% 22%;
+    --input:                 206 20% 22%;
+    --ring:                  12 50% 50%;
+
+    --sidebar-background:        206 20% 10%;
+    --sidebar-foreground:        60 11% 80%;
+    --sidebar-primary:           12 50% 55%;
+    --sidebar-primary-foreground: 60 11% 95%;
+    --sidebar-accent:            206 20% 16%;
+    --sidebar-accent-foreground: 60 11% 85%;
+    --sidebar-border:            206 20% 18%;
+    --sidebar-ring:              12 50% 55%;
+
+    --chart-1: 12 50% 55%;
+    --chart-2: 38 41% 50%;
+    --chart-3: 60 11% 75%;
+    --chart-4: 12 45% 65%;
+    --chart-5: 38 35% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html,
+  body {
+    @apply h-full;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}

@@ -1,0 +1,44 @@
+# deps
+node_modules/
+.pnpm-store/
+
+# build outputs
+.next/
+out/
+dist/
+build/
+.turbo/
+
+# env
+.env
+.env.local
+.env.*.local
+
+# logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# os/editor
+.DS_Store
+._*
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# claude code local config
+.claude/settings.local.json
+
+# pwa generated
+**/public/sw.js
+**/public/swe-worker-*.js
+**/public/workbox-*.js
+**/public/worker-*.js
+**/public/fallback-*.js
+**/public/sw.js.map
+**/public/workbox-*.js.map
+**/public/worker-*.js.map
+
+# typescript incremental build info
+**/tsconfig.tsbuildinfo
+**/*.tsbuildinfo
